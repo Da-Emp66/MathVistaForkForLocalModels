@@ -158,11 +158,11 @@ def main():
         if 'intern' in model_path.lower():
             from models import internvl3
 
-            model = internvl3.InternVL3_Model(model_path)
+            model = internvl3.InternVL3_Model(model_path, max_tokens=args.max_new_tokens)
         elif 'sophia' in model_path.lower():
             from models import sophiavl_r1
 
-            model = sophiavl_r1.SophiaVL_R1_Model(model_path)
+            model = sophiavl_r1.SophiaVL_R1_Model(model_path, max_tokens=args.max_new_tokens)
         else:
             # TODO: Add support for more local models
             raise NotImplementedError(f"Local model {args.model_path} not yet supported.")
